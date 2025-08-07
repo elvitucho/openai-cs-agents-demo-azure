@@ -15,17 +15,40 @@ It is composed of two parts:
 
 ## How to use
 
-### Setting your OpenAI API key
+### Setting up Azure OpenAI
 
-You can set your OpenAI API key in your environment variables by running the following command in your terminal:
+This demo has been configured to work with **Azure OpenAI** instead of the regular OpenAI API for enterprise compliance and security.
 
-```bash
-export OPENAI_API_KEY=your_api_key
-```
+#### Prerequisites
+1. **Azure OpenAI resource** created in Azure Portal
+2. **Model deployments** created for:
+   - GPT-4 (for main agents)
+   - GPT-4 Mini (for guardrails)
 
-You can also follow [these instructions](https://platform.openai.com/docs/libraries#create-and-export-an-api-key) to set your OpenAI key at a global level.
+#### Configuration Steps
 
-Alternatively, you can set the `OPENAI_API_KEY` environment variable in an `.env` file at the root of the `python-backend` folder. You will need to install the `python-dotenv` package to load the environment variables from the `.env` file.
+1. **Copy the environment template**:
+   ```bash
+   cd python-backend
+   cp env.example .env
+   ```
+
+2. **Update `.env` file** with your Azure OpenAI credentials:
+   ```bash
+   AZURE_OPENAI_API_KEY=your_azure_openai_api_key_here
+   AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com/
+   AZURE_OPENAI_API_VERSION=2024-08-01-preview
+   AZURE_OPENAI_GPT4_DEPLOYMENT=your-gpt4-deployment-name
+   AZURE_OPENAI_GPT4_MINI_DEPLOYMENT=your-gpt4-mini-deployment-name
+   ```
+
+3. **Replace the placeholder values**:
+   - `your_azure_openai_api_key_here` → Your actual Azure OpenAI API key
+   - `your-resource-name` → Your Azure OpenAI resource name
+   - `your-gpt4-deployment-name` → Your GPT-4 deployment name
+   - `your-gpt4-mini-deployment-name` → Your GPT-4 Mini deployment name
+
+> **Note**: This configuration provides enterprise-grade security, compliance, and data residency controls through Azure.
 
 ### Install dependencies
 
